@@ -6,8 +6,7 @@ import os
 import sys
 import json
 
-load(os.path.join(PROJECT_ROOT, "main.sage"))
-
+load("main.sage")
 p=29
 l=7
 k.<w>=GF(p^2)
@@ -74,8 +73,9 @@ isogeny_data = multipoint_isogeny(j1,j2,l)
 
 metadata['isogeny_data'] = isogeny_data
 
-output_dir = os.path.join(str(PROJECT_ROOT), "examples", "metadata")
-os.makedirs(output_dir, exist_ok=True) 
+output_dir = os.path.dirname(os.path.abspath(__file__));
+output_dir = os.path.join(script_dir, "metadata")
+os.makedirs(output_dir, exist_ok=True)
 
 
 # Construct filename from metadata

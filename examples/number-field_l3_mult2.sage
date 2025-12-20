@@ -6,7 +6,7 @@ import os
 import sys
 import json
 
-load(os.path.join(PROJECT_ROOT, "main.sage"))
+load("main.sage")
 
 k0.<z>=QQ.extension(x^2+5)
 #we extend to the Hilbert class field
@@ -69,12 +69,12 @@ isogeny_data = multipoint_isogeny(j1,j2,l, mult=2)
 metadata['isogeny_data']=isogeny_data 
 
 
-output_dir = os.path.join(str(PROJECT_ROOT), "examples", "metadata")
-os.makedirs(output_dir, exist_ok=True) 
-
+output_dir = os.path.dirname(os.path.abspath(__file__));
+output_dir = os.path.join(script_dir, "metadata")
+os.makedirs(output_dir, exist_ok=True)
 
 # Construct filename from metadata
-field_val = "Q-sqrtpm5"
+field_val = "Q-sqrtpm5" #do this one manually for readability
 l_val = metadata['l']
 mult_val = metadata['multiplicity']
 base_filename = f"metadata_{field_val}_l{l_val}_mult{mult_val}"
