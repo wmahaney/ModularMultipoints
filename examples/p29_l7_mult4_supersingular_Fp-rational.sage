@@ -74,7 +74,7 @@ isogeny_data = multipoint_isogeny(j1,j2,l)
 metadata['isogeny_data'] = isogeny_data
 
 output_dir = os.path.dirname(os.path.abspath(__file__));
-output_dir = os.path.join(script_dir, "metadata")
+output_dir = os.path.join(output_dir, "metadata")
 os.makedirs(output_dir, exist_ok=True)
 
 
