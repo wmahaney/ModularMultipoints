@@ -6,25 +6,19 @@ Based on *Computing Isogenies at Singular Points of the Modular Polynomial* by W
 # Build Instructions 
 
 1. Make sure you have [Sagemath](https://www.sagemath.org/) 10.4 or later installed.  
-   - This code is intended for Linux users but should work on Mac.  
+   - This code is intended for Linux users but should work on Mac.
    - Windows users need [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).  
    - Alternatively, you can use [Cocalc](https://cocalc.com/).  
-   - If your Sage throws errors, try updating to 10.7.  
+   - If your Sage throws errors, try updating to 10.7. 
    - If you have the Kohel modular polynomial database installed or your own source of modular polynomials, you can edit `main.sage` to change how modular polynomials are obtained.  
 
-2. Start by cloning the repo and going inside `clone https://github.com/wmahaney/ModularMultipoints.git && cd ModularMultipoints`.
+2. Start by cloning the repo and going inside: `clone https://github.com/wmahaney/ModularMultipoints.git && cd ModularMultipoints`.
 
-3. Do `make` to assign the `PROJECT_ROOT` variable in the `.sage` files.
-   - This creates `ModularMultipoints/backups/` containing copies of the `.sage` files at the time of calling make. If you edit the `.sage` files after calling `make` then calling `make restore` or `make uninstall` will **delete all your changes**, go through the sage files and delete the created code injections and backup files before pushing or save your changes in separate text files before calling `make uninstall` then make the changes and push. 
-
-5. To run all the examples:
+3. To run all the examples:
    - Change to the `examples` directory
    - Run `sage run_all.sage`  
    - Or open Sage and run `load('run_all.sage')` 
-
-6. If you move the repo after installation, you must run `make uninstall` and then `make` to reset `PROJECT_ROOT`. 
-
-7. To remove the `PROJECT_ROOT` files and `/examples/metadata` files, run `make uninstall` from the repo home directory.  
+Similarly one can run individual examples. Output data are stored in `metadata/`.
 
 # Primary Functions
 
